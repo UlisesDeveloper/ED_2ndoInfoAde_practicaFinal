@@ -1,5 +1,11 @@
 #include "asignatura.h"
 
+Asignatura::Asignatura(){
+    numCreditos = 0; cuatrimestre = 0; maxAlumnos= 0;
+    codigoAsignatura = nombreAsignatura = "";
+}
+
+
 Asignatura::Asignatura():codigoAsignatura(""), nombreAsignatura(""), numCreditos(0), cuatrimestre(0), maxAlumnos(0){
 
 }
