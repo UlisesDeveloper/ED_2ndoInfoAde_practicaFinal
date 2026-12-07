@@ -16,7 +16,7 @@ Sistema de Matrículas
 class SistemaMatriculas {
 private:
 std::map<int, Estudiante> estudiantes; // ID -> Estudiante
-std::set<std::string> asignaturas; // Asignaturas únicas
+std::set<Asignatura> asignaturas; // Asignaturas únicas
 std::map<std::string, std::set<int>> matriculas; // Asignatura -> IDs estudiantes
 public:
 /* ----- Gestión de estudiantes ----- */
