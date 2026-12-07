@@ -62,6 +62,7 @@ bool bajaEstudiante(int id);
  * @return bool diciendo false si se ha borrado o false si no estaba
  */
 bool crearAsignatura(const Asignatura& a); //uso instancia ya que como tiene constructor de aprametros que sea solo un Asignatura("datos")
+
 void eliminarAsignatura(const std::string& nombre);
 /* ----- Matrículas ----- */
 void matricular(int id, const std::string& asignatura);
@@ -87,6 +88,8 @@ void listarAsignaturas() const;
  */
 void estudiantesPorAsignatura(const std::string& asignatura) const;
 
+
+//creo que es lo que se refiere con el numero 7 tambien pero no lo se hacer por si acaso y si no hace falta no usarlo
 bool asignaturasPorEstudiante(int id) const; //ns si ponemos id o nombre o Estudiante directamente Isa o Lucia miradlo
 
 };
