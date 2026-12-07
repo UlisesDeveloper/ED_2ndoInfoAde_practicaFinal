@@ -22,10 +22,32 @@ string nombreAsignatura;
 int numCreditos, cuatrimestre, maxAlumnos;
 public:
 
+/**
+ * @brief constructor por defecto
+ * 
+ * @details pone todo o vacio o a 0
+ */
 Asignatura();
 
+/**
+ * @brief constructor por parametros
+ * 
+ * @param codeAsign codigo 
+ * @param nomAsign nombre 
+ * @param numCreds num de creditos
+ * @param cuatrs cuatrimestres
+ * @param maxAls maximo Alumnos
+ * 
+ */
 Asignatura(string codeAsign, string nomAsign, int numCreds, int cuatrs, int maxAls);
 
+
+/**
+ * @brief constructor de copia
+ * 
+ * @param a referencia constante del que se va a copiar
+ * 
+ */
 Asignatura(const Asignatura& a);
 /**
  * @brief getter de codigo de la asignatura

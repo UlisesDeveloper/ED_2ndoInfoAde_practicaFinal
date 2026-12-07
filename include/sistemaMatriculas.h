@@ -1,3 +1,7 @@
+#ifndef SISTEMAMATRICULAS_H
+#define SISTEMAMATRICULAS_H
+
+
 #include "estudiante.h"
 #include "asignatura.h"
 
@@ -30,3 +34,6 @@ void listarEstudiantes() const;
 void listarAsignaturas() const;
 void estudiantesPorAsignatura(const std::string& asignatura) const;
 };
+
+
+#endif
