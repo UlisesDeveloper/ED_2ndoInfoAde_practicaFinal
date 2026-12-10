@@ -57,11 +57,11 @@ void mostrarMenu() {
          << "3. Crear asignatura\n"
          << "4. Eliminar asignatura\n"
          << "5. Matricular estudiante en asignatura\n"
-         // << "6. Desmatricular estudiante   (pendiente: desmatricular de Isa)\n"
+         << "6. Desmatricular estudiante\n"
          << "7. Listar estudiantes\n"
          << "8. Listar asignaturas\n"
          << "9. Estudiantes de una asignatura\n"
-         // << "10. Asignaturas de un estudiante   (pendiente: asignaturasPorEstudiante de Isa)\n"
+         << "10. Asignaturas de un estudiante\n"
          << "11. Lista de espera de una asignatura\n"
          << "0. Salir\n";
 }
@@ -162,6 +162,12 @@ int main() {
                 }
                 break;
             }
+            case 6: {
+                int id = leerEntero("ID del estudiante: ");
+                string codigo = leerTexto("Codigo de la asignatura: ");
+                sistema.desmatricular(id, codigo);
+                break;
+            }
             case 7:
                 sistema.listarEstudiantes();
                 break;
@@ -171,6 +177,11 @@ int main() {
             case 9: {
                 string codigo = leerTexto("Codigo de la asignatura: ");
                 sistema.estudiantesPorAsignatura(codigo);
+                break;
+            }
+            case 10: {
+                int id = leerEntero("ID del estudiante: ");
+                sistema.asignaturasPorEstudiante(id);
                 break;
             }
             case 11: {
