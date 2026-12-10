@@ -10,10 +10,17 @@ using namespace std;
 /* =========================
 Clase Estudiante
 ========================= */
+/**
+ * @brief Representa un estudiante del sistema de matriculas.
+ *
+ * Almacena su identificador unico y su nombre.
+ */
 class Estudiante {
 private:
+/** Identificador unico del estudiante. */
+
 int id;
-// NS si pongo mas informacion por si acaso para hacer mas detallado el informe
+/** Nombre completo del estudiante. */
 string nombre;
 public:
 
@@ -24,16 +31,18 @@ public:
  */
 Estudiante();
 /**
- * @brief constructor por copia
- * 
- * @param id id a copiar
- * @param nombre nombre a copiar
+ * @brief Constructor por parametros.
+ *
+ * @param id Identificador del estudiante.
+ * @param nombre Nombre del estudiante.
  */
 Estudiante(int id, const string& nombre)
 : id(id), nombre(nombre) {}
 
 /**
- * @brief constructor por copia
+ * @brief Constructor de copia.
+ *
+ * @param a Estudiante del que se copian los datos.
  */
 Estudiante(const Estudiante& a);
 
@@ -53,11 +62,12 @@ int getId() const;
 string getNombre() const;
 
 /**
- * @brief sobrecarga operador de comparacion <
- * 
- * @param otro referencia constante a otra instancia de estudiante para comparar
- * 
- * @return bool con resultado de comparacion
+ * @brief Compara dos estudiantes mediante su identificador.
+ *
+ * @param otro Estudiante con el que se realiza la comparacion.
+ *
+ * @return true si el ID del estudiante actual es menor
+ * que el del otro estudiante, false en caso contrario.
  */
 bool operator<(const Estudiante& otro) const;
 
@@ -67,11 +77,27 @@ bool operator<(const Estudiante& otro) const;
  * 
  * @details wrapper en funcion del operador <<
  * 
- * @return nada
  */
 void mostrar() const ;
-
+/**
+ * @brief Sobrecarga del operador de entrada >>.
+ *
+ * @param is Flujo de entrada del que se leen los datos.
+ * @param a Estudiante en el que se almacenan los datos.
+ *
+ * @details Lee el identificador y el nombre completo del estudiante.
+ *
+ * @return Referencia al flujo de entrada.
+ */
 friend istream& operator>>(istream& is, Estudiante& a);
+/**
+ * @brief Sobrecarga del operador de salida <<.
+ *
+ * @param os Flujo de salida en el que se escriben los datos.
+ * @param a Estudiante cuya informacion se muestra.
+ *
+ * @return Referencia al flujo de salida.
+ */
 friend ostream& operator<<(ostream& os, const Estudiante& a);
 };
 

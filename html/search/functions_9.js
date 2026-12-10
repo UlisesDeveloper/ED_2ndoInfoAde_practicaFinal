@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['sistemamatriculas_0',['SistemaMatriculas',['../classSistemaMatriculas.html#a36418581bdcac2dd9ed623d3708172bf',1,'SistemaMatriculas']]]
+  ['promoverdeespera_0',['promoverDeEspera',['../classSistemaMatriculas.html#a76827ceebb923448c572e1d757c2352f',1,'SistemaMatriculas']]]
 ];

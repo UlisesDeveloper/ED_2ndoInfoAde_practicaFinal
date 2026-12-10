@@ -26,6 +26,12 @@ enum class ResultadoMatricula {
 /* =========================
 Sistema de Matrículas
 ========================= */
+/**
+ * @brief Sistema de gestion de matriculas universitarias.
+ *
+ * Permite gestionar estudiantes, asignaturas,
+ * matriculas y listas de espera.
+ */
 class SistemaMatriculas {
 private:
  /** Mapa de estudiantes identificados por su ID. */
