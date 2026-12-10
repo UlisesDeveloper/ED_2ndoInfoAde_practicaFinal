@@ -72,6 +72,7 @@ $(function() {
   <div class="summary">
 <a href="#pub-methods">Métodos públicos</a> &#124;
 <a href="#pri-methods">Métodos privados</a> &#124;
+<a href="#pri-static-methods">Métodos privados estáticos</a> &#124;
 <a href="#pri-attribs">Atributos privados</a> &#124;
 <a href="classSistemaMatriculas-members.html">Lista de todos los miembros</a>  </div>
   <div class="headertitle"><div class="title">Referencia de la clase SistemaMatriculas</div></div>
@@ -129,12 +130,21 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>listarAsignaturas</b>
 <tr class="memitem:a1aa6c12de3bb7326b0e58212e06cfdda" id="r_a1aa6c12de3bb7326b0e58212e06cfdda"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSistemaMatriculas.html#a1aa6c12de3bb7326b0e58212e06cfdda">listarListaEspera</a> (const std::string &amp;asignatura) const</td></tr>
 <tr class="memdesc:a1aa6c12de3bb7326b0e58212e06cfdda"><td class="mdescLeft">&#160;</td><td class="mdescRight">cout de los estudiantes que esperan plaza en una asignatura, por orden de llegada  <br /></td></tr>
 <tr class="separator:a1aa6c12de3bb7326b0e58212e06cfdda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeef8a54c844e8327435f4728b5b3c616" id="r_aeef8a54c844e8327435f4728b5b3c616"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSistemaMatriculas.html#aeef8a54c844e8327435f4728b5b3c616">mostrarEstadisticas</a> () const</td></tr>
+<tr class="memdesc:aeef8a54c844e8327435f4728b5b3c616"><td class="mdescLeft">&#160;</td><td class="mdescRight">mostrador de estadisticas generales de matriculacion.  <br /></td></tr>
+<tr class="separator:aeef8a54c844e8327435f4728b5b3c616"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Métodos privados</h2></td></tr>
 <tr class="memitem:a76827ceebb923448c572e1d757c2352f" id="r_a76827ceebb923448c572e1d757c2352f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSistemaMatriculas.html#a76827ceebb923448c572e1d757c2352f">promoverDeEspera</a> (const std::string &amp;codigo)</td></tr>
 <tr class="memdesc:a76827ceebb923448c572e1d757c2352f"><td class="mdescLeft">&#160;</td><td class="mdescRight">mientras haya plazas libres en la asignatura, matricula a los primeros de su lista de espera  <br /></td></tr>
 <tr class="separator:a76827ceebb923448c572e1d757c2352f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Métodos privados estáticos</h2></td></tr>
+<tr class="memitem:a7900454752ee4a6134620efabdcc8a5f" id="r_a7900454752ee4a6134620efabdcc8a5f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSistemaMatriculas.html#a7900454752ee4a6134620efabdcc8a5f">compararEstadisticas</a> (const pair&lt; string, int &gt; &amp;a, const pair&lt; string, int &gt; &amp;b)</td></tr>
+<tr class="memdesc:a7900454752ee4a6134620efabdcc8a5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">criterio de comparacion para el sort denro de mostrarEstadistica  <br /></td></tr>
+<tr class="separator:a7900454752ee4a6134620efabdcc8a5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Atributos privados</h2></td></tr>
@@ -144,8 +154,7 @@ Atributos privados</h2></td></tr>
 <tr class="separator:ab1a0f3b72f2c4bbe2bb53f84a135debb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9240f1658bc89419bf5f6a9a7dd04179" id="r_a9240f1658bc89419bf5f6a9a7dd04179"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, std::set&lt; int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSistemaMatriculas.html#a9240f1658bc89419bf5f6a9a7dd04179">matriculas</a></td></tr>
 <tr class="separator:a9240f1658bc89419bf5f6a9a7dd04179"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a709bc99481afbbc855600968bbd0024b" id="r_a709bc99481afbbc855600968bbd0024b"><td class="memItemLeft" align="right" valign="top"><a id="a709bc99481afbbc855600968bbd0024b" name="a709bc99481afbbc855600968bbd0024b"></a>
-std::map&lt; std::string, std::deque&lt; int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>listaEspera</b></td></tr>
+<tr class="memitem:a709bc99481afbbc855600968bbd0024b" id="r_a709bc99481afbbc855600968bbd0024b"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, std::deque&lt; int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSistemaMatriculas.html#a709bc99481afbbc855600968bbd0024b">listaEspera</a></td></tr>
 <tr class="separator:a709bc99481afbbc855600968bbd0024b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
@@ -318,6 +327,52 @@ std::map&lt; std::string, std::deque&lt; int &gt; &gt;&#160;</td><td class="memI
   </dd>
 </dl>
 <dl class="section return"><dt>Devuelve</dt><dd>int numero de estudiantes dados de alta, o -1 si no se ha podido abrir el fichero </dd></dl>
+
+</div>
+</div>
+<a id="a7900454752ee4a6134620efabdcc8a5f" name="a7900454752ee4a6134620efabdcc8a5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7900454752ee4a6134620efabdcc8a5f">&#9670;&#160;</a></span>compararEstadisticas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SistemaMatriculas::compararEstadisticas </td>
+          <td>(</td>
+          <td class="paramtype">const pair&lt; string, int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const pair&lt; string, int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>criterio de comparacion para el sort denro de mostrarEstadistica </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>primer argumento a comparar </td></tr>
+    <tr><td class="paramname">b</td><td>segundo argumento a comparar</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>bool de resultado de comparacion </dd></dl>
 
 </div>
 </div>
@@ -504,6 +559,27 @@ std::map&lt; std::string, std::deque&lt; int &gt; &gt;&#160;</td><td class="memI
 
 </div>
 </div>
+<a id="aeef8a54c844e8327435f4728b5b3c616" name="aeef8a54c844e8327435f4728b5b3c616"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeef8a54c844e8327435f4728b5b3c616">&#9670;&#160;</a></span>mostrarEstadisticas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SistemaMatriculas::mostrarEstadisticas </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>mostrador de estadisticas generales de matriculacion. </p>
+<p>Muestra el numero de estudiantes, asignaturas, matriculas totales, media y ranking de asignaturas segun el num de matriculados. </p>
+<p>Guarda las estadisticas</p>
+
+</div>
+</div>
 <a id="a76827ceebb923448c572e1d757c2352f" name="a76827ceebb923448c572e1d757c2352f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76827ceebb923448c572e1d757c2352f">&#9670;&#160;</a></span>promoverDeEspera()</h2>
 
@@ -583,6 +659,29 @@ std::map&lt; std::string, std::deque&lt; int &gt; &gt;&#160;</td><td class="memI
 </table>
 </div><div class="memdoc">
 <p>Mapa de estudiantes identificados por su ID. </p>
+
+</div>
+</div>
+<a id="a709bc99481afbbc855600968bbd0024b" name="a709bc99481afbbc855600968bbd0024b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a709bc99481afbbc855600968bbd0024b">&#9670;&#160;</a></span>listaEspera</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, std::deque&lt;int&gt; &gt; SistemaMatriculas::listaEspera</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>lista de espera de las asignaturas </p>
 
 </div>
 </div>

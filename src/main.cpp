@@ -63,6 +63,7 @@ void mostrarMenu() {
          << "9. Estudiantes de una asignatura\n"
          << "10. Asignaturas de un estudiante\n"
          << "11. Lista de espera de una asignatura\n"
+         << "12. Mostrar estadisticas de matriculacion\n"
          << "0. Salir\n";
 }
 
@@ -187,6 +188,10 @@ int main() {
             case 11: {
                 string codigo = leerTexto("Codigo de la asignatura: ");
                 sistema.listarListaEspera(codigo);
+                break;
+            }
+            case 12: {
+                sistema.mostrarEstadisticas();
                 break;
             }
             case 0:

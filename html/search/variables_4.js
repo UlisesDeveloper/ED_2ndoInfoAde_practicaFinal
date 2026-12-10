@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['matriculas_0',['matriculas',['../classSistemaMatriculas.html#a9240f1658bc89419bf5f6a9a7dd04179',1,'SistemaMatriculas']]]
+  ['listaespera_0',['listaEspera',['../classSistemaMatriculas.html#a709bc99481afbbc855600968bbd0024b',1,'SistemaMatriculas']]]
 ];
