@@ -270,3 +270,47 @@ void SistemaMatriculas::listarListaEspera(const string& asignatura) const {
         }
     }
 }
+
+
+
+void SistemaMatriculas::mostrarEstadisticas() const{
+    /**
+    * Guarda las estadisticas
+     */
+    std::vector<pair<string, int>> estadisticas;
+    
+    
+    int totalMatriculas = 0;
+    for (auto it = matriculas.begin(); it != matriculas.end(); it++) {
+        totalMatriculas += it->second.size();
+
+        estadisticas.push_back(make_pair(it->first, it->second.size()));
+    }
+
+
+    double media = 0;
+    if (!asignaturas.empty()) {
+        media = static_cast<double>(totalMatriculas) / asignaturas.size(); //Lo del static cast para que sea double en la division
+    }
+
+    cout << "===== ESTADISTICAS DE MATRICULACION =====\n" << '\n';
+    cout << "Estudiantes registrados:" << estudiantes.size() << '\n';
+    cout << "Asignaturas disponible" << asignaturas.size() << '\n';
+    cout << "Matriculas totales:" << totalMatriculas << '\n';
+    cout << "Media de matriculados por asignatura:" << media << '\n' << '\n';
+
+    sort(estadisticas.begin(), estadisticas.end(), compararEstadisticas); //sorteamos con el criterio de compararEstadisticas
+
+    cout << "===== RANKING DE ASIGNATURAS =====\n";
+
+    for (auto it = estadisticas.begin(); it != estadisticas.end(); it++) {
+        cout << it->first << ": " << it->second << " alumnos\n";
+    }
+
+ } 
+
+
+//sistema de comparacion para el sort, criterio de comparacion mas bien 
+bool SistemaMatriculas::compararEstadisticas(const pair<string, int>& a, const pair<string, int>& b) {
+    return a.second > b.second;
+}

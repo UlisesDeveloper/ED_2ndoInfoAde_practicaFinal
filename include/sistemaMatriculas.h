@@ -10,6 +10,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <vector>
 
 /**
  * @brief resultado posible al intentar matricular a un estudiante
@@ -43,7 +44,11 @@ std::set<Asignatura> asignaturas; // Asignaturas únicas
 /** Mapa que relaciona cada asignatura con los IDs
         de sus estudiantes matriculados. */
 std::map<std::string, std::set<int>> matriculas; // Asignatura -> IDs estudiantes
+/**
+ * lista de espera de las asignaturas
+ */
 std::map<std::string, std::deque<int>> listaEspera; // Asignatura -> IDs esperando plaza (FIFO)
+
 
 /**
  * @brief mientras haya plazas libres en la asignatura, matricula a los primeros de su lista de espera
@@ -53,6 +58,18 @@ std::map<std::string, std::deque<int>> listaEspera; // Asignatura -> IDs esperan
  * @param codigo codigo de la asignatura
  */
 void promoverDeEspera(const std::string& codigo);
+
+//sistema de comparacion para el sort, criterio de comparacion mas bien 
+/**
+ * @brief criterio de comparacion para el sort denro de mostrarEstadistica
+ * 
+ * @param a primer argumento a comparar
+ * @param b segundo argumento a comparar
+ * 
+ * @return bool de resultado de comparacion
+ * 
+ */
+static bool compararEstadisticas(const pair<string, int>& a, const pair<string, int>& b);
 public:
 
 /**
@@ -189,6 +206,16 @@ bool asignaturasPorEstudiante(int id) const;
  * @param asignatura codigo de la asignatura
  */
 void listarListaEspera(const std::string& asignatura) const;
+
+
+/**
+ * @brief mostrador de estadisticas generales de matriculacion.
+ *
+ * @details Muestra el numero de estudiantes, asignaturas, matriculas totales, media y ranking de asignaturas segun el num de matriculados.
+ */
+void mostrarEstadisticas() const;
+
+
 
 };
 
