@@ -16,12 +16,12 @@
  * @brief resultado posible al intentar matricular a un estudiante
  */
 enum class ResultadoMatricula {
-    MATRICULADO,             ///< se ha matriculado correctamente
-    EN_LISTA_ESPERA,         ///< la asignatura estaba llena y pasa a la lista de espera
-    YA_MATRICULADO,          ///< ya estaba matriculado en esa asignatura
-    YA_EN_LISTA_ESPERA,      ///< ya estaba esperando plaza en esa asignatura
-    ESTUDIANTE_INEXISTENTE,  ///< no existe ningun estudiante con ese ID
-    ASIGNATURA_INEXISTENTE   ///< no existe ninguna asignatura con ese codigo
+    MATRICULADO,             // se ha matriculado correctamente
+    EN_LISTA_ESPERA,         // la asignatura estaba llena y pasa a la lista de espera
+    YA_MATRICULADO,          // ya estaba matriculado en esa asignatura
+    YA_EN_LISTA_ESPERA,      // ya estaba esperando plaza en esa asignatura
+    ESTUDIANTE_INEXISTENTE,  // no existe ningun estudiante con ese ID
+    ASIGNATURA_INEXISTENTE   // no existe ninguna asignatura con ese codigo
 };
 
 /* =========================
