@@ -19,28 +19,29 @@ bool SistemaMatriculas::altaEstudiante(int id, const string& nombre) {
     return res;
 }
 bool SistemaMatriculas::bajaEstudiante(int id) {
-    //Código
-    // Debería eliminar al estudiante de todas las matrículas
-    auto busquedaMain = estudiantes.find(id);
-    if (busquedaMain == estudiantes.end()) {
-        return false; //no existe por lo que no recorro nada
-    }
-    bool algoBorrado = false;
-    //primweo borrar instances del nombre en las matriculas
-    for(auto it = matriculas.begin(); it != matriculas.end(); it++){
-        auto busqueda = (*it).second.find(id);
-        //if( (*it).second.size() == 1 && (busqueda != it->second.end()) ){
-        //    matriculas.erase(it); //Borramos asignatura de la matricula ya que no hace falta or no haber nadie
-        //}else if (busqueda != it->second.end()) {
-        if (busqueda != it->second.end()) {
-            (*it).second.erase(busqueda);
-        } 
-    }
-    //una vez borrado todas las instancias del alumno en cada asignatura podemos borrar el alumno de estudiantes
-    estudiantes.erase(busquedaMain);
-    algoBorrado=true;
 
-    return algoBorrado;
+    // Comprobar si existe el estudiante
+    auto busquedaMain = estudiantes.find(id);
+
+    if (busquedaMain == estudiantes.end()) {
+        return false;
+    }
+
+    // Eliminar al estudiante de todas sus matriculas
+    for (auto it = matriculas.begin(); 
+         it != matriculas.end(); it++) {
+
+        auto busqueda = it->second.find(id);
+
+        if (busqueda != it->second.end()) {
+            it->second.erase(busqueda);
+        }
+    }
+
+    // Eliminar al estudiante del mapa de estudiantes
+    estudiantes.erase(busquedaMain);
+
+    return true;
 }
 /* ----- Gestión de asignaturas ----- */
 bool SistemaMatriculas::crearAsignatura(const Asignatura& a) {
@@ -63,8 +64,36 @@ void SistemaMatriculas::matricular(int id, const string& asignatura) {
 }
 
 void SistemaMatriculas::desmatricular(int id, const string& asignatura) {
-//Código
+/// Comprobar que existe el estudiante
+    auto busquedaEst = estudiantes.find(id);
+
+    if (busquedaEst == estudiantes.end()) {
+        cout << "El estudiante no existe" << endl;
+        return;
+    }
+
+    // Comprobar que existe la asignatura
+    auto busquedaAsig = matriculas.find(asignatura);
+
+    if (busquedaAsig == matriculas.end()) {
+        cout << "La asignatura no existe" << endl;
+        return;
+    }
+
+    // Comprobar que el estudiante esta matriculado
+    auto busquedaMat = busquedaAsig->second.find(id);
+
+    if (busquedaMat == busquedaAsig->second.end()) {
+        cout << "El estudiante no esta matriculado" << endl;
+        return;
+    }
+
+    // Eliminar la matricula
+    busquedaAsig->second.erase(busquedaMat);
+
+    cout << "Estudiante desmatriculado correctamente" << endl;
 }
+
 /* ----- Consultas ----- */
 void SistemaMatriculas::listarEstudiantes() const {
     for(auto it= estudiantes.begin(); it != estudiantes.end(); it++){
@@ -78,20 +107,59 @@ void SistemaMatriculas::listarAsignaturas() const {
 }
 void SistemaMatriculas::estudiantesPorAsignatura(const string& asignatura) const {
     auto busqueda = matriculas.find(asignatura);
-    if (busqueda != matriculas.end() && !busqueda->second.empty()){
-        for(auto it = (*busqueda).second.begin(); it!= (*busqueda).second.end(); it++){
+
+    if (busqueda != matriculas.end() && !busqueda->second.empty()) {
+
+        for (auto it = (*busqueda).second.begin(); it != (*busqueda).second.end(); it++) {
+
             //tengo que sacar full << de cada estudiante por lo que esto sera lentisimo ahora tengo que buscar donde esta en el estudiantes 
             //Si no solo dejar lo de debajo y quitar todo lo de debajo
             //cout << (*it) << '\n';
 
             auto temp = estudiantes.find((*it));
-            if (temp != estudiantes.end()){ //creo que no pasara nunca pero por si acaso
+
+            if (temp != estudiantes.end()) { //creo que no pasara nunca pero por si acaso
                 cout << temp->second;
             }
+        }
 
-        } 
     } else {
         cout << "No esta la asignatura o no tiene alumnos" << '\n';
     }
 
-}   
+} // ESTA ES LA LLAVE QUE TE FALTABA AQUI
+
+bool SistemaMatriculas::asignaturasPorEstudiante(int id) const {
+
+    auto busqueda = estudiantes.find(id);
+
+    if (busqueda == estudiantes.end()) {
+        cout << "El estudiante no existe" << '\n';
+        return false;
+    }
+
+    bool encontrado = false;
+
+    for (auto it = matriculas.begin();
+         it != matriculas.end(); it++) {
+
+        auto busquedaMat = it->second.find(id);
+
+        if (busquedaMat != it->second.end()) {
+
+            auto temp = asignaturas.find(
+                Asignatura(it->first, "", 0, 0, 0));
+
+            if (temp != asignaturas.end()) {
+                cout << (*temp);
+                encontrado = true;
+            }
+        }
+    }
+
+    if (!encontrado) {
+        cout << "El estudiante no tiene asignaturas" << '\n';
+    }
+
+    return encontrado;
+}
