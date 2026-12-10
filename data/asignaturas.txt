@@ -1,0 +1,15 @@
+EDD
+Estructuras de Datos
+6 3 50
+MP
+Metodologia de la Programacion
+6 2 40
+FP
+Fundamentos de Programacion
+6 1 60
+BD
+Bases de Datos
+6 4 30
+SEM
+Seminario Reducido
+3 5 2

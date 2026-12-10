@@ -10,16 +10,10 @@ using namespace std;
 /* =========================
 Clase Estudiante
 ========================= */
-
-/**
- * @brief Representa un estudiante del sistema de matriculas.
- */
 class Estudiante {
 private:
-/** Identificador unico del estudiante. */
 int id;
 // NS si pongo mas informacion por si acaso para hacer mas detallado el informe
-/** Nombre del estudiante. */
 string nombre;
 public:
 
@@ -40,7 +34,6 @@ Estudiante(int id, const string& nombre)
 
 /**
  * @brief constructor por copia
- * @param a Estudiante del que se copian los datos.
  */
 Estudiante(const Estudiante& a);
 
@@ -60,13 +53,12 @@ int getId() const;
 string getNombre() const;
 
 /**
- /**
- * @brief Compara dos estudiantes mediante sus identificadores.
- * @param otro Estudiante con el que se realiza la comparacion.
- * @return true si el ID actual es menor que el del otro
- * estudiante, false en caso contrario.
+ * @brief sobrecarga operador de comparacion <
+ * 
+ * @param otro referencia constante a otra instancia de estudiante para comparar
+ * 
+ * @return bool con resultado de comparacion
  */
- 
 bool operator<(const Estudiante& otro) const;
 
 
@@ -75,7 +67,7 @@ bool operator<(const Estudiante& otro) const;
  * 
  * @details wrapper en funcion del operador <<
  * 
- 
+ * @return nada
  */
 void mostrar() const ;
 
