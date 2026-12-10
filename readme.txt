@@ -1,10 +1,12 @@
+TRABAJO FINAL SISTEMA MATRICULAS 2NDO INFO ADE ESTRUCTURA DE DATOS UGR
+
 Integrantes del Equipo: Isabel Maria Diaz Lopez, Lucia Bermudez Mellado y Ulises Romero López
 
 Descripción del proyecto
 
 El objetivo de nuestra práctica es desarrollar un sistema de gestión de matrículas universitarias que permita gestionar estudiantes,
- asignaturas y sus correspondientes matrículas. El programa funciona mediante un menú interactivo desde el que podemos realizar las 
- distintas operaciones.
+asignaturas y sus correspondientes matrículas. El programa funciona mediante un menú interactivo desde el que podemos realizar las 
+distintas operaciones.
 
 Para organizar el código hemos utilizado tres clases principales:
 - Estudiante: almacena el identificador y el nombre de cada estudiante.
@@ -75,7 +77,7 @@ Para compilar el programa hemos utilizado un Makefile, que nos facilita la compi
 de forma individual.
 
 Al iniciar el programa desde la carpeta principal del proyecto, se cargan automáticamente los estudiantes y las asignaturas de los ficheros que se
- encuentran en la carpeta `data`. Una vez cargados los datos, aparece un menú desde el que podemos acceder a las distintas funcionalidades del sistema.
+encuentran en la carpeta `data`. Una vez cargados los datos, aparece un menú desde el que podemos acceder a las distintas funcionalidades del sistema.
 
 Para documentar el código hemos utilizado Doxygen, añadiendo comentarios en los archivos `.h` y configurando el Doxyfile. La documentación se genera 
 mediante el comando `doxygen Doxyfile` y se puede consultar abriendo el archivo `html/index.html` desde el navegador.
@@ -103,6 +105,7 @@ Explicacion del makepair para añadir entradas
 Explicacion de la diferencia ente el .sort de metodo y el sort() del algorithm
 Tests brute force con 30000 entradas con github copilot para comprobar la integridad del programa
 Recordatorio de los emplace 
+Resolver conflictos de git con github copilot
 - Isabel:
 Ayuda para el doxygen
 Ayuda con la descripcion de algunos TDA's su @brief y sus @details sobretodo en desmatricular
@@ -112,4 +115,8 @@ Ayuda para TDA's de matricula.
 Explicacion de mi idea sobre la cola de espera y pequeñas dudas sobre comprobacion de mi implementación.
 Creacion del makefile
 
+
+INCISO:
+No hemos puesto main page en el doxygen por lo de que habia que hacer un readme.txt hemos creido que esto es la sustitucion de la main page, pero igualmente sigue
+perfectamente la barra del tope para ver las clases y sus tdas completos
 
