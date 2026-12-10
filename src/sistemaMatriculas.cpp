@@ -116,7 +116,45 @@ ResultadoMatricula SistemaMatriculas::matricular(int id, const string& asignatur
 }
 
 void SistemaMatriculas::desmatricular(int id, const string& asignatura) {
-//Código
+/// Comprobar que existe el estudiante
+    auto busquedaEst = estudiantes.find(id);
+
+    if (busquedaEst == estudiantes.end()) {
+        cout << "El estudiante no existe" << endl;
+        return;
+    }
+
+    // Comprobar que existe la asignatura
+    auto busquedaAsig = matriculas.find(asignatura);
+
+    if (busquedaAsig == matriculas.end()) {
+        cout << "La asignatura no existe" << endl;
+        return;
+    }
+
+    // Comprobar que el estudiante esta matriculado
+    auto busquedaMat = busquedaAsig->second.find(id);
+
+    if (busquedaMat == busquedaAsig->second.end()) {
+        auto busquedaEspera = listaEspera.find(asignatura);
+        if (busquedaEspera != listaEspera.end()) {
+            auto estudianteEspera = find(
+                busquedaEspera->second.begin(), busquedaEspera->second.end(), id);
+            if (estudianteEspera != busquedaEspera->second.end()) {
+                busquedaEspera->second.erase(estudianteEspera);
+                cout << "Estudiante eliminado de la lista de espera" << endl;
+                return;
+            }
+        }
+        cout << "El estudiante no esta matriculado" << endl;
+        return;
+    }
+
+    // Eliminar la matricula
+    busquedaAsig->second.erase(busquedaMat);
+    promoverDeEspera(asignatura);
+
+    cout << "Estudiante desmatriculado correctamente" << endl;
 }
 /* ----- Carga desde ficheros ----- */
 int SistemaMatriculas::cargarEstudiantes(const string& ruta) {
@@ -179,6 +217,42 @@ void SistemaMatriculas::estudiantesPorAsignatura(const string& asignatura) const
     }
 
 }
+
+bool SistemaMatriculas::asignaturasPorEstudiante(int id) const {
+
+    auto busqueda = estudiantes.find(id);
+
+    if (busqueda == estudiantes.end()) {
+        cout << "El estudiante no existe" << '\n';
+        return false;
+    }
+
+    bool encontrado = false;
+
+    for (auto it = matriculas.begin();
+         it != matriculas.end(); it++) {
+
+        auto busquedaMat = it->second.find(id);
+
+        if (busquedaMat != it->second.end()) {
+
+            auto temp = asignaturas.find(
+                Asignatura(it->first, "", 0, 0, 0));
+
+            if (temp != asignaturas.end()) {
+                cout << (*temp);
+                encontrado = true;
+            }
+        }
+    }
+
+    if (!encontrado) {
+        cout << "El estudiante no tiene asignaturas" << '\n';
+    }
+
+    return encontrado;
+}
+
 void SistemaMatriculas::listarListaEspera(const string& asignatura) const {
     auto busqueda = listaEspera.find(asignatura);
     if (busqueda == listaEspera.end()) {
