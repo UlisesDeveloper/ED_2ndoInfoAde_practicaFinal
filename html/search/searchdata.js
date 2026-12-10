@@ -1,9 +1,10 @@
 var indexSectionsWithContent =
 {
-  0: "abcdeglmos",
+  0: "abcdegilmnops",
   1: "aes",
-  2: "abcdeglmos",
-  3: "o"
+  2: "abcdeglmops",
+  3: "aceimn",
+  4: "o"
 };
 
 var indexSectionNames =
@@ -11,14 +12,16 @@ var indexSectionNames =
   0: "all",
   1: "classes",
   2: "functions",
-  3: "related"
+  3: "variables",
+  4: "related"
 };
 
 var indexSectionLabels =
 {
-  0: "All",
-  1: "Classes",
-  2: "Functions",
-  3: "Friends"
+  0: "Todos",
+  1: "Clases",
+  2: "Funciones",
+  3: "Variables",
+  4: "Amigas"
 };
 
