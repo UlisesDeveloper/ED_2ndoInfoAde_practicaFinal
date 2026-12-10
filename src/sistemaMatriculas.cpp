@@ -1,5 +1,8 @@
 #include "sistemaMatriculas.h"
 
+#include <algorithm>
+#include <fstream>
+
 
 SistemaMatriculas::SistemaMatriculas(){
 
@@ -26,15 +29,20 @@ bool SistemaMatriculas::bajaEstudiante(int id) {
         return false; //no existe por lo que no recorro nada
     }
     bool algoBorrado = false;
-    //primweo borrar instances del nombre en las matriculas
+    //primero lo sacamos de todas las listas de espera
+    for(auto it = listaEspera.begin(); it != listaEspera.end(); it++){
+        auto pos = find(it->second.begin(), it->second.end(), id);
+        if (pos != it->second.end()) {
+            it->second.erase(pos);
+        }
+    }
+    //luego borrar instances del nombre en las matriculas
     for(auto it = matriculas.begin(); it != matriculas.end(); it++){
         auto busqueda = (*it).second.find(id);
-        //if( (*it).second.size() == 1 && (busqueda != it->second.end()) ){
-        //    matriculas.erase(it); //Borramos asignatura de la matricula ya que no hace falta or no haber nadie
-        //}else if (busqueda != it->second.end()) {
         if (busqueda != it->second.end()) {
             (*it).second.erase(busqueda);
-        } 
+            promoverDeEspera(it->first); //se ha liberado una plaza: entra el siguiente de la lista de espera
+        }
     }
     //una vez borrado todas las instancias del alumno en cada asignatura podemos borrar el alumno de estudiantes
     estudiantes.erase(busquedaMain);
@@ -50,20 +58,96 @@ bool SistemaMatriculas::crearAsignatura(const Asignatura& a) {
     if(resultado.second){ //si se ha insertado y no estaba
         //la creamos en el map de matriculas
         matriculas[a.getCodigoAsignatura()]; //solo primer parametro el segundo va a estar vacio tdv
+        listaEspera[a.getCodigoAsignatura()]; //y su lista de espera, tambien vacia
         res = true;
     }
     return res;
 }
-void SistemaMatriculas::eliminarAsignatura(const string& nombre) {
-//Código
+bool SistemaMatriculas::eliminarAsignatura(const string& codigo) {
+    // El set ordena solo por codigo, asi que solo hace falta una asigantura con ese codigo para buscar
+    auto it = asignaturas.find(Asignatura(codigo, "", 0, 0, 0));
+    if (it == asignaturas.end()) {
+        return false; // no existe
+    }
+    asignaturas.erase(it);
+    matriculas.erase(codigo); // los estudiantes siguen existiendo, solo se pierde su matricula
+    listaEspera.erase(codigo); // y tambien su lista de espera
+    return true;
 }
-/* ----- Matrículas ----- */
-void SistemaMatriculas::matricular(int id, const string& asignatura) {
-//Código
+
+void SistemaMatriculas::promoverDeEspera(const string& codigo) {
+    auto itAsig = asignaturas.find(Asignatura(codigo, "", 0, 0, 0));
+    auto itEspera = listaEspera.find(codigo);
+    if (itAsig == asignaturas.end() || itEspera == listaEspera.end()) {
+        return; // no existe la asignatura o no tiene lista de espera
+    }
+    int max = itAsig->getMaxAlumnos();
+    // mientras haya plaza libre y alguien esperando, entra el primero de la cola (FIFO)
+    while (!itEspera->second.empty() && (max <= 0 || matriculas[codigo].size() < max)) {
+        int idSiguiente = itEspera->second.front();
+        itEspera->second.pop_front();
+        matriculas[codigo].insert(idSiguiente);
+    }
+}
+
+ResultadoMatricula SistemaMatriculas::matricular(int id, const string& asignatura) {
+    if (estudiantes.find(id) == estudiantes.end()) {
+        return ResultadoMatricula::ESTUDIANTE_INEXISTENTE;
+    }
+    auto itAsig = asignaturas.find(Asignatura(asignatura, "", 0, 0, 0));
+    if (itAsig == asignaturas.end()) {
+        return ResultadoMatricula::ASIGNATURA_INEXISTENTE;
+    }
+    if (matriculas[asignatura].find(id) != matriculas[asignatura].end()) {
+        return ResultadoMatricula::YA_MATRICULADO;
+    }
+    int max = itAsig->getMaxAlumnos();
+    if (max > 0 && matriculas[asignatura].size() >= max) {
+        // asignatura completa: va al final de la lista de espera, salvo que ya estuviera
+        deque<int>& espera = listaEspera[asignatura];
+        if (find(espera.begin(), espera.end(), id) != espera.end()) {
+            return ResultadoMatricula::YA_EN_LISTA_ESPERA;
+        }
+        espera.push_back(id);
+        return ResultadoMatricula::EN_LISTA_ESPERA;
+    }
+    matriculas[asignatura].insert(id);
+    return ResultadoMatricula::MATRICULADO;
 }
 
 void SistemaMatriculas::desmatricular(int id, const string& asignatura) {
 //Código
+}
+/* ----- Carga desde ficheros ----- */
+int SistemaMatriculas::cargarEstudiantes(const string& ruta) {
+    ifstream fichero(ruta);
+    if (!fichero.is_open()) {
+        return -1; // no se ha podido abrir
+    }
+    int cargados = 0;
+    Estudiante e;
+    while (fichero >> e) { // el operator>> lee "id nombre"
+        if (altaEstudiante(e.getId(), e.getNombre())) {
+            cargados++;
+        }
+    }
+    return cargados;
+}
+int SistemaMatriculas::cargarAsignaturas(const string& ruta) {
+    ifstream fichero(ruta);
+    if (!fichero.is_open()) {
+        return -1; // no se ha podido abrir
+    }
+    int cargadas = 0;
+    Asignatura a;
+    // fichero >> ws se come el salto de linea que deja la asignatura anterior,
+    // porque el operator>> de Asignatura empieza leyendo una linea entera con getline
+    while (fichero >> ws && fichero >> a) {
+        if (crearAsignatura(a)) {
+            cargadas++;
+        }
+    }
+    return cargadas;
 }
 /* ----- Consultas ----- */
 void SistemaMatriculas::listarEstudiantes() const {
@@ -94,4 +178,21 @@ void SistemaMatriculas::estudiantesPorAsignatura(const string& asignatura) const
         cout << "No esta la asignatura o no tiene alumnos" << '\n';
     }
 
-}   
+}
+void SistemaMatriculas::listarListaEspera(const string& asignatura) const {
+    auto busqueda = listaEspera.find(asignatura);
+    if (busqueda == listaEspera.end()) {
+        cout << "No existe esa asignatura" << '\n';
+    } else if (busqueda->second.empty()) {
+        cout << "No hay nadie en la lista de espera" << '\n';
+    } else {
+        int posicion = 1;
+        for(auto it = busqueda->second.begin(); it != busqueda->second.end(); it++){
+            auto temp = estudiantes.find(*it);
+            if (temp != estudiantes.end()){
+                cout << posicion << ". " << temp->second;
+            }
+            posicion++;
+        }
+    }
+}

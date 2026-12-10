@@ -6,9 +6,22 @@
 #include "asignatura.h"
 
 #include <iostream>
+#include <deque>
 #include <map>
 #include <set>
 #include <string>
+
+/**
+ * @brief resultado posible al intentar matricular a un estudiante
+ */
+enum class ResultadoMatricula {
+    MATRICULADO,             ///< se ha matriculado correctamente
+    EN_LISTA_ESPERA,         ///< la asignatura estaba llena y pasa a la lista de espera
+    YA_MATRICULADO,          ///< ya estaba matriculado en esa asignatura
+    YA_EN_LISTA_ESPERA,      ///< ya estaba esperando plaza en esa asignatura
+    ESTUDIANTE_INEXISTENTE,  ///< no existe ningun estudiante con ese ID
+    ASIGNATURA_INEXISTENTE   ///< no existe ninguna asignatura con ese codigo
+};
 
 /* =========================
 Sistema de Matrículas
@@ -18,6 +31,16 @@ private:
 std::map<int, Estudiante> estudiantes; // ID -> Estudiante
 std::set<Asignatura> asignaturas; // Asignaturas únicas
 std::map<std::string, std::set<int>> matriculas; // Asignatura -> IDs estudiantes
+std::map<std::string, std::deque<int>> listaEspera; // Asignatura -> IDs esperando plaza (FIFO)
+
+/**
+ * @brief mientras haya plazas libres en la asignatura, matricula a los primeros de su lista de espera
+ *
+ * Hay que llamarla cada vez que se libera una plaza (baja de estudiante, desmatricular...).
+ *
+ * @param codigo codigo de la asignatura
+ */
+void promoverDeEspera(const std::string& codigo);
 public:
 
 /**
@@ -63,11 +86,50 @@ bool bajaEstudiante(int id);
  */
 bool crearAsignatura(const Asignatura& a); //uso instancia ya que como tiene constructor de aprametros que sea solo un Asignatura("datos")
 
-void eliminarAsignatura(const std::string& nombre);
+/**
+ * @brief elimina la asignatura del set y su entrada en el map de matriculas
+ *
+ * @param codigo codigo de la asignatura a eliminar
+ *
+ * @return bool true si se ha eliminado, false si no existia
+ */
+bool eliminarAsignatura(const std::string& codigo);
 /* ----- Matrículas ----- */
-void matricular(int id, const std::string& asignatura);
+/**
+ * @brief matricula a un estudiante en una asignatura; si esta llena, lo pone en su lista de espera
+ *
+ * maxAlumnos <= 0 se interpreta como sin limite.
+ *
+ * @param id del estudiante
+ * @param asignatura codigo de la asignatura
+ *
+ * @return ResultadoMatricula que indica que ha ocurrido (matriculado, en espera, error...)
+ */
+ResultadoMatricula matricular(int id, const std::string& asignatura);
 
 void desmatricular(int id, const std::string& asignatura);
+/* ----- Carga desde ficheros ----- */
+/**
+ * @brief lee estudiantes de un fichero (una linea por estudiante: "id nombre") y los da de alta
+ *
+ * Los estudiantes con un ID ya existente se ignoran.
+ *
+ * @param ruta ruta del fichero
+ *
+ * @return int numero de estudiantes dados de alta, o -1 si no se ha podido abrir el fichero
+ */
+int cargarEstudiantes(const std::string& ruta);
+/**
+ * @brief lee asignaturas de un fichero (por asignatura: linea con el codigo, linea con el nombre
+ * y linea con "creditos cuatrimestre maxAlumnos") y las crea
+ *
+ * Las asignaturas con un codigo ya existente se ignoran.
+ *
+ * @param ruta ruta del fichero
+ *
+ * @return int numero de asignaturas creadas, o -1 si no se ha podido abrir el fichero
+ */
+int cargarAsignaturas(const std::string& ruta);
 /* ----- Consultas ----- */
 
 
@@ -87,6 +149,13 @@ void listarAsignaturas() const;
  * @param asignatura la de la cual se lista los estudiantes
  */
 void estudiantesPorAsignatura(const std::string& asignatura) const;
+
+/**
+ * @brief cout de los estudiantes que esperan plaza en una asignatura, por orden de llegada
+ *
+ * @param asignatura codigo de la asignatura
+ */
+void listarListaEspera(const std::string& asignatura) const;
 
 
 //creo que es lo que se refiere con el numero 7 tambien pero no lo se hacer por si acaso y si no hace falta no usarlo
